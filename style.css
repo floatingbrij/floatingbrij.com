@@ -24,6 +24,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 nav { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; gap: 4px; padding: 18px clamp(12px, 5vw, 72px); }
 nav a { padding: 12px 14px; text-decoration: none; } nav a:hover { text-decoration: underline; text-decoration-color: var(--lane); } nav .me { font: 500 1.4rem/1.2 Tektur, monospace; margin-right: auto; padding-left: 0; }
 
+.menu { display: none; }
+
 /* The display rides on the bars, then parks in the corner and keeps giving directions. */
 .dock { position: fixed; left: 0; top: 0; width: 240px; z-index: 10; padding: 9px; background: #05070c; border-radius: 20px; box-shadow: 0 0 0 2px #333d58, 0 24px 50px -12px #000; transform-origin: 0 0; will-change: transform; }
 .dock canvas, .bezel canvas { display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 12px; }
@@ -88,12 +90,20 @@ h1 { font-size: clamp(2.5rem, 5.6vw, 4.9rem); letter-spacing: -.03em; max-width:
 @media (min-width: 1100px) { .solid > section { padding-right: 210px; max-width: 1330px; } }
 @media (max-width: 1099px) { .dock.parked { visibility: hidden; } }
 @media (max-width: 899px) {
-  .hero { align-items: start; padding-top: 92px; } .hello { align-items: start; padding-top: 110px; } .intro { gap: 18px; }
+  :root { scroll-padding-top: 64px; }
+  .hero { align-items: start; padding-top: 84px; } .hello { align-items: start; padding-top: 92px; } .intro { gap: 14px; } .intro > p { font-size: 1rem; } h1 { font-size: clamp(2.2rem, 10.5vw, 3.4rem); } .hello h2 { font-size: 2.4rem; }
+  .row { gap: 10px 14px; } .throttle { min-height: 54px; padding: 0 24px; font-size: 1.05rem; } .row .plain, .hello .links a { padding: 0 14px; background: #080b14eb; border-radius: 8px; } .hello .links { gap: 10px; }
+  .solid > section { padding-top: 60px; } .solid > section:last-child { padding-bottom: 80px; } .words { gap: 14px; } .graph { margin-top: 32px; } .graph li { padding-bottom: 34px; } .editor { margin-top: 28px; min-height: 0; } .file { padding-block: 22px 26px; } .out { height: 240px; } .shell { padding: 16px; }
   .ride, .break { grid-template-columns: 1fr; gap: 44px; }
-  nav a:not(.me) { display: none; } nav a[href="#hello"] { display: block; }
+  nav { position: fixed; align-items: center; padding-block: 6px; background: var(--road); } nav > a:not(.me) { display: none; }
+  .menu { display: block; } .menu summary { list-style: none; cursor: pointer; display: grid; place-items: center; min-height: 48px; padding: 0 16px; border-radius: 8px; background: var(--raise); font-weight: 700; } .menu summary::-webkit-details-marker { display: none; } .menu[open] summary { background: var(--lane); color: #14110a; }
+  .menu > div { position: absolute; inset: 100% 0 auto; display: grid; padding: 4px clamp(20px, 5vw, 72px) 18px; background: var(--road); border-bottom: 2px solid var(--rule); } .menu a { padding: 13px 0; font-size: 1.1rem; } .menu a + a { border-top: 1px solid var(--rule); }
   .graph { --x2: 25px; --x3: 41px; } .graph li { grid-template-columns: 62px 1fr; } .graph time { grid-column: 2; } .graph li > div { grid-column: 2; }
   .open .lanes::after, .study.on .lanes::after { width: 20px; } .sec:not(.on) .lanes::after { width: 36px; }
   .editor { grid-template-columns: 1fr; } .tree { grid-template-columns: 1fr 1fr; } .tree b { display: none; } .tree button { padding: 0 10px; overflow-wrap: anywhere; font-size: .95rem; }
+  .ride, .break { gap: 32px; }
   .file > * { grid-template-columns: 38px minmax(0, 1fr); } .file > *::before { padding-right: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } * { transition: none !important; } }
+/* A phone held sideways: no room for the display beside the words. */
+@media (max-height: 500px) and (max-width: 1000px) { .dock { visibility: hidden; } .playing .dock { visibility: visible; } .hero .intro, .hello .intro { background: #080b14d9; padding: 14px 18px; margin-left: -18px; border-radius: 12px; } .hero .intro { max-width: 720px; } }

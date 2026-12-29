@@ -473,20 +473,41 @@ tbody tr:hover { background: color-mix(in srgb, var(--accent) 3%, transparent); 
 }
 
 /* ─── Responsive ─── */
+.menu { display: none; }
 @media (max-width: 768px) {
-    .nav { display: none; }
-    .hero { padding: 100px 20px 40px; min-height: auto; }
+    html { scroll-snap-type: none; }
+    :root { --text-secondary: #aaa198; }
+    p code { overflow-wrap: anywhere; }
+    .hero > * { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .nav, .nav-back { display: none; }
+    .header, .header.scrolled { padding: 8px 20px; background: var(--bg); }
+    .menu { display: block; }
+    .menu summary { list-style: none; cursor: pointer; display: grid; place-items: center; min-height: 48px; padding: 0 16px; border-radius: 4px; background: var(--bg-raised); font-weight: 600; }
+    .menu summary::-webkit-details-marker { display: none; }
+    .menu > div { position: absolute; top: 100%; left: 0; right: 0; display: grid; padding: 4px 20px 16px; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .menu a { padding: 13px 0; font-size: 1.05rem; border-bottom: 1px solid var(--border); }
+    .hero-sub, .section-desc, .cta-section p { font-size: 1.05rem; }
+    .feature h3, .tool-cat-title, .install-name { font-size: 1.1rem; }
+    .feature p, .install-desc { font-size: 0.98rem; }
+    .hero-badge, .hero-compat, .section-label, .stat-label, .arch-label, .tool-cat-count, .install-tag, .cta-link, .footer p { font-size: 0.875rem; letter-spacing: 0; }
+    .tool-list li { flex-wrap: wrap; gap: 0 10px; padding: 8px 0; font-size: 0.95rem; }
+    .tool-name { font-size: 0.875rem; white-space: normal; overflow-wrap: anywhere; }
+    .btn { min-height: 48px; font-size: 1rem; }
+    .copy-btn { min-height: 44px; min-width: 60px; font-size: 0.875rem; background: var(--bg-raised); }
+    .cta-link { padding: 11px 0; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; margin-top: 32px; }
+    th:first-child, td:first-child { position: sticky; left: 0; background: var(--bg-raised); padding-left: 14px; }
+    .hero { padding: 88px 20px 40px; min-height: auto; }
     .hero h1 { font-size: 2.2rem; }
-    .features-grid { grid-template-columns: 1fr; }
-    .tools-grid { grid-template-columns: 1fr; }
-    .install-grid { grid-template-columns: 1fr; }
+    .features-grid, .tools-grid, .install-grid { grid-template-columns: minmax(0, 1fr); }
     .stats { gap: var(--space-lg); }
     .stat-num { font-size: 1.6rem; }
     .section { padding: var(--space-xl) 20px; }
     .arch-flow { flex-direction: column; }
-    table { font-size: 0.74rem; }
+    table { font-size: 0.9rem; min-width: 560px; }
+    td:first-child { font-size: 0.9rem; }
     th, td { padding: 8px 10px; }
-    pre { font-size: 0.72rem; word-break: break-all; }
+    pre { font-size: 0.875rem; padding: 60px 16px 16px; }
 }
 
 @media (max-width: 480px) {
@@ -515,6 +536,7 @@ tbody tr:hover { background: color-mix(in srgb, var(--accent) 3%, transparent); 
         <a href="#compare">Compare</a>
         <a href="https://github.com/floatingbrij/desktop-pilot-mcp" target="_blank" class="nav-cta">GitHub</a>
     </nav>
+    <details class="menu" onclick="if(event.target.closest('a'))this.open=false"><summary>Menu</summary><div><a href="/">floatingbrij.com</a><a href="#features">Features</a><a href="#tools">Tools</a><a href="#install">Install</a><a href="#compare">Compare</a><a href="https://github.com/floatingbrij/desktop-pilot-mcp" target="_blank">GitHub</a></div></details>
 </header>
 
 <!-- Hero -->

@@ -10,7 +10,7 @@ const make = (tag, props = {}, ...kids) => { const n = Object.assign(document.cr
 
 /* ---- The ride, and the display that guides you down the page ---- */
 const stops = [...document.querySelectorAll('[data-stop]')];
-const dock = $('dock');
+const dock = $('dock'), intro = document.querySelector('.hero .intro');
 const paintDock = createDisplay($('nav-screen'));
 const ride = createRide($('road'), { onSpeed(v) { speed = v; drawDock(); }, onSlide: () => place(), onFrame: (pos) => game?.step(pos) });
 let speed = 38, parked = 0, game = null;
@@ -20,7 +20,9 @@ const park = new Spring(0, (v) => { parked = v; place(); }, { stiffness: 120, da
 function place() {
   // Fixed to the bars at the top and at the end of the page, parked in the corner in between.
   const w = innerWidth, h = innerHeight, small = w < 900;
-  const onBars = small ? Math.min(.62, h / 1250) : Math.min(.86, h / 900);
+  // On a phone the display takes whatever height the words above it leave free.
+  const words = scrollY < h ? intro.offsetTop + intro.offsetHeight : 0;
+  const onBars = small ? Math.max(.34, Math.min(.62, h / 1250, game?.on ? 1 : (h - words - 34) / 332)) : Math.min(.86, h / 900);
   const s = lerp(onBars, .62, parked), height = 332;
   const x = lerp(ride.centre() - 120 * onBars, w - 240 * .62 - 26, parked);
   const lift = Math.sin(Math.max(0, Math.min(1, parked)) * Math.PI) * -50;            // it travels in an arc

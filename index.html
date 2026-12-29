@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brijesharun Gurumurthy, software engineer</title>
 <meta name="description" content="Software engineer in Chennai, working on desktop apps and AI tools. Projects, experience and contact.">
 <meta property="og:title" content="Brijesharun Gurumurthy">
@@ -18,7 +18,7 @@
 <body>
 <a class="skip" href="#ride">Skip to the page</a>
 <canvas id="road" class="road" aria-hidden="true"></canvas>
-<nav aria-label="Main"><a href="#top" class="me">Brij</a><a href="#ride">Nextleft</a><a href="#code">Experience</a><a href="#build">Projects</a><a href="#break">Security</a><a href="#hello">Contact</a></nav>
+<nav aria-label="Main"><a href="#top" class="me">Brij</a><a href="#ride">Nextleft</a><a href="#code">Experience</a><a href="#build">Projects</a><a href="#break">Security</a><a href="#hello">Contact</a><details class="menu" onclick="if(event.target.closest('a'))this.open=false"><summary>Menu</summary><div><a href="#ride">Nextleft</a><a href="#code">Experience</a><a href="#build">Projects</a><a href="#break">Security</a><a href="#hello">Contact</a></div></details></nav>
 <a class="dock" id="dock" href="#ride" aria-label="Go to the next part of the page"><canvas id="nav-screen" aria-hidden="true"></canvas></a>
 
 <main id="top">
@@ -74,7 +74,7 @@
   </div>
   <div class="shell" id="shell">
     <div class="out" id="out" role="log" aria-label="Shell output" tabindex="0"></div>
-    <form id="prompt"><label for="cmd">brij@chennai:~$</label><input id="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type here, or press a command below"></form>
+    <form id="prompt"><label for="cmd">brij@chennai:~$</label><input id="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type a command"></form>
     <div class="tries" id="tries"></div>
   </div>
 </section>
