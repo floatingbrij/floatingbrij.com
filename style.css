@@ -30,7 +30,7 @@ nav a { padding: 12px 14px; text-decoration: none; } nav a:hover { text-decorati
 
 .hero, .hello { min-height: 100vh; min-height: 100svh; display: grid; align-items: center; padding: 100px clamp(20px, 5vw, 72px) 60px; }
 .intro { max-width: 640px; display: grid; gap: 26px; justify-items: start; } .intro > p { font-size: 1.1rem; max-width: 44ch; }
-h1 { font-size: clamp(2.5rem, 5.6vw, 4.9rem); letter-spacing: -.03em; }
+h1 { font-size: clamp(2.5rem, 5.6vw, 4.9rem); letter-spacing: -.03em; max-width: 8em; }
 .intro p a { text-decoration-color: var(--c); transition: color .2s; } .intro p a:hover { color: var(--c); }
 .y { --c: var(--lane); } .b { --c: var(--signal); } .g { --c: var(--go); } .r { --c: var(--brake); }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; }
