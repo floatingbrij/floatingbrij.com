@@ -91,7 +91,7 @@ place(); onScroll(); document.fonts.ready.then(() => { place(); drawDock(); });
     for (const f of folder.files) { const t = make('button', { type: 'button', textContent: f.name, onclick: () => open(f.id) }); t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', 'file'); tabs.set(f.id, t); $('tree').append(t); }
   }
   $('tree').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const i = files.findIndex((f) => tabs.get(f.id) === document.activeElement); open(files[(i + d + files.length) % files.length].id, true); });
-  open('lamplight');
+  open('homebody');
 }
 
 /* ---- Security, and the end ---- */

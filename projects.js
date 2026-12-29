@@ -1,6 +1,6 @@
 export const folders = [
   { name: 'home', files: [
-    { id: 'lamplight', name: 'lamplight.md', lines: [{ h: 'Lamplight' }, { p: 'A desktop app that sets up a home server for people who don\'t use a terminal. It asks a few questions, recommends apps for films, photos, music, smart home and AI, then installs them.' }, { li: '17 apps, with free and paid options compared' }, { li: 'Windows, Mac and Linux' }, { li: 'Writes a standard Docker Compose file' }, { meta: 'In development' }] },
+    { id: 'homebody', name: 'homebody.md', lines: [{ h: 'Homebody' }, { p: 'A desktop app that sets up a home server for people who don\'t use a terminal. It asks a few questions, recommends apps for films, photos, music, smart home and AI, then installs them.' }, { li: '17 apps, with free and paid options compared' }, { li: 'Windows, Mac and Linux' }, { li: 'Writes a standard Docker Compose file' }, { meta: 'In development' }, { name: 'site', url: 'https://homebody.floatingbrij.com' }] },
     { id: 'labmedia', name: 'labmedia.md', lines: [{ h: 'LabMedia and HomelabMusic' }, { p: 'Two iPhone apps in Swift for my home server: one to manage it, one to stream music from it.' }] }] },
   { name: 'ai', files: [
     { id: 'recall', name: 'recall.md', lines: [{ h: 'recall' }, { p: 'Gives coding agents a searchable history of past conversations and decisions, and warns them when a file has changed since they last read it. Everything stays on your machine.' }, { meta: 'Python' }, { name: 'code', url: 'https://github.com/floatingbrij/recall-mcp' }] },
