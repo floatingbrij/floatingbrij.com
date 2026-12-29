@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WinApp MCP — Playwright for Windows Desktop Apps</title>
-    <meta name="description" content="The most comprehensive MCP server for Windows desktop automation. 55 tools, smart caching, fuzzy search. Works with VS Code Copilot, Claude, Cursor, Windsurf.">
+    <meta name="description" content="I built an MCP server with 55 tools for Windows desktop automation. Use it with VS Code Copilot, Claude, Cursor or Windsurf.">
     <meta name="author" content="Brijesharun Gurumurthy">
     <meta property="og:title" content="WinApp MCP — Playwright for Windows Desktop Apps">
     <meta property="og:description" content="Give AI agents eyes and hands on any Windows desktop application. 55 UI automation tools via the Model Context Protocol.">
@@ -543,7 +543,7 @@ tbody tr:hover { background: color-mix(in srgb, var(--accent) 3%, transparent); 
 <section class="hero">
     <div class="hero-badge">Windows · MCP · Open Source</div>
     <h1>Playwright for Windows Desktop Apps</h1>
-    <p class="hero-sub">Give AI agents eyes and hands on <strong>any</strong> native Windows application. Click, type, drag, screenshot, read UI trees — all through the Model Context Protocol.</p>
+    <p class="hero-sub">I built this so your AI assistant can use native Windows apps. It can click, type, drag, take screenshots and read UI trees through the Model Context Protocol.</p>
     <p class="hero-compat">Works with VS Code Copilot · Claude · Cursor · Windsurf · Cline</p>
     <div class="hero-cta">
         <a href="#install" class="btn btn-primary">Install Now</a>
@@ -562,7 +562,7 @@ tbody tr:hover { background: color-mix(in srgb, var(--accent) 3%, transparent); 
 <!-- Architecture -->
 <section class="section" id="arch">
     <p class="section-label reveal">How It Works</p>
-    <p class="section-desc reveal">A .NET 10 MCP server that uses <strong>FlaUI</strong> (UI Automation) to interact with any Windows app. Connects to AI assistants via the standard Model Context Protocol.</p>
+    <p class="section-desc reveal">I wrote the server in .NET 10. It uses <strong>FlaUI</strong> (UI Automation) to work with your Windows apps, and connects to your AI assistant through the standard Model Context Protocol.</p>
     <div class="arch-flow" id="archFlow">
         <div class="arch-node">
             <strong>AI Assistant</strong>
@@ -592,15 +592,15 @@ tbody tr:hover { background: color-mix(in srgb, var(--accent) 3%, transparent); 
 <!-- Features -->
 <section class="section" id="features">
     <p class="section-label reveal">Capabilities</p>
-    <h2 class="section-title reveal">Why WinApp MCP</h2>
-    <p class="section-desc reveal">Built to cover every edge case in Windows desktop automation — from minimized windows to locked sessions.</p>
+    <h2 class="section-title reveal">Why I built it this way</h2>
+    <p class="section-desc reveal">I wanted it to keep working when your windows are minimized or your session is locked.</p>
     <div class="features-grid reveal">
         <div class="feature"><h3>55 Tools</h3><p>Complete coverage — click, type, drag, form fill, screenshots, visual diff, grid access, event monitoring.</p></div>
         <div class="feature"><h3>Fuzzy Search</h3><p>Levenshtein-distance matching finds elements even with typos and partial names. No brittle selectors.</p></div>
         <div class="feature"><h3>2-Tier Cache</h3><p>Descendant cache (2s TTL) + window cache (30s TTL) with automatic invalidation for fast repeat lookups.</p></div>
         <div class="feature"><h3>Works Minimized</h3><p>WM_PRINT-based rendering captures screenshots even when the app is minimized or behind other windows.</p></div>
         <div class="feature"><h3>Visual Testing</h3><p>Annotated screenshots with bounding boxes, pixel-diff comparison, and token-aware resizing for LLMs.</p></div>
-        <div class="feature"><h3>All Frameworks</h3><p>WinUI3, WPF, WinForms, Win32, Electron, UWP — if it runs on Windows, WinApp MCP can automate it.</p></div>
+        <div class="feature"><h3>All Frameworks</h3><p>WinUI3, WPF, WinForms, Win32, Electron, UWP — you can automate apps built with any of them.</p></div>
         <div class="feature"><h3>Locked Sessions</h3><p>UIA pattern fallback keeps working even when the desktop is locked. Reports available operations.</p></div>
         <div class="feature"><h3>Event Monitoring</h3><p>Subscribe to focus, structure, and property change events. Watch UI state changes in real-time.</p></div>
         <div class="feature"><h3>Multi-Client</h3><p>One server, many clients. Works with VS Code Copilot, Claude Desktop, Cursor, Windsurf, and Cline.</p></div>
@@ -613,7 +613,7 @@ tbody tr:hover { background: color-mix(in srgb, var(--accent) 3%, transparent); 
 <section class="section" id="tools">
     <p class="section-label reveal">Reference</p>
     <h2 class="section-title reveal">All 55 Tools</h2>
-    <p class="section-desc reveal">Organized into 10+ categories, covering the full spectrum of Windows UI automation.</p>
+    <p class="section-desc reveal">I grouped them by what you want to do.</p>
     <div class="tools-grid">
         <div class="tool-category reveal">
             <div class="tool-cat-header">
@@ -842,8 +842,8 @@ tbody tr:hover { background: color-mix(in srgb, var(--accent) 3%, transparent); 
 <!-- Comparison -->
 <section class="section" id="compare">
     <p class="section-label reveal">Benchmarks</p>
-    <h2 class="section-title reveal">How It Compares</h2>
-    <p class="section-desc reveal">Side-by-side with other Windows desktop MCP servers.</p>
+    <h2 class="section-title reveal">How mine compares</h2>
+    <p class="section-desc reveal">I put it next to two other Windows desktop MCP servers.</p>
     <div class="comparison-wrap reveal">
         <table>
             <thead>
@@ -882,7 +882,7 @@ tbody tr:hover { background: color-mix(in srgb, var(--accent) 3%, transparent); 
 <!-- CTA -->
 <section class="cta-section">
     <h2 class="reveal">Ready to automate Windows apps with AI?</h2>
-    <p class="reveal">Open source, MIT licensed, built for the MCP ecosystem.</p>
+    <p class="reveal">My code is open source under the MIT license.</p>
     <div class="hero-cta reveal">
         <a href="https://github.com/floatingbrij/desktop-pilot-mcp" target="_blank" class="btn btn-primary">Star on GitHub</a>
         <a href="https://marketplace.visualstudio.com/items?itemName=BrijesharunG.winapp-mcp" target="_blank" class="btn btn-ghost">VS Code Marketplace</a>
@@ -898,7 +898,7 @@ tbody tr:hover { background: color-mix(in srgb, var(--accent) 3%, transparent); 
 
 <!-- Footer -->
 <footer class="footer">
-    <p>Built by <a href="/">Brijesharun G</a> · <a href="https://github.com/floatingbrij" target="_blank">@floatingbrij</a></p>
+    <p>I'm <a href="/">Brijesharun G</a> · <a href="https://github.com/floatingbrij" target="_blank">@floatingbrij</a></p>
 </footer>
 
 <script>
