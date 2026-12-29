@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brijesharun Gurumurthy, software engineer</title>
+<meta name="description" content="Software engineer in Chennai, working on desktop apps and AI tools. Projects, experience and contact.">
+<meta property="og:title" content="Brijesharun Gurumurthy">
+<meta property="og:description" content="Software engineer in Chennai, working on desktop apps and AI tools.">
+<meta property="og:url" content="https://floatingbrij.com/">
+<link rel="canonical" href="https://floatingbrij.com/">
+<meta name="theme-color" content="#080b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141820'/%3E%3Cpath d='M9 27V15q0-4 4-4h8M17 5l7 6-7 6' fill='none' stroke='%23ffc531' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/tektur.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#ride">Skip to the page</a>
+<canvas id="road" class="road" aria-hidden="true"></canvas>
+<nav aria-label="Main"><a href="#top" class="me">Brij</a><a href="#ride">BikeNav</a><a href="#code">Experience</a><a href="#build">Projects</a><a href="#break">Security</a><a href="#hello">Contact</a></nav>
+<a class="dock" id="dock" href="#ride" aria-label="Go to the next part of the page"><canvas id="nav-screen" aria-hidden="true"></canvas></a>
+
+<main id="top">
+<section class="hero" data-stop="Start">
+  <div class="intro">
+    <h1>Brijesharun Gurumurthy</h1>
+    <p>I'm a software engineer at KLA in Chennai. I work on <a class="b" href="#code">desktop apps</a> and <a class="g" href="#build">AI tools</a>.</p>
+    <p>Outside work it's mostly <a class="y" href="#ride">motorcycles</a>, home servers and <a class="r" href="#break">security puzzles</a>.</p>
+    <div class="row"><a class="throttle" href="#build" data-press><span>See my projects</span></a><button class="plain" id="start" type="button">Go for a ride</button></div>
+  </div>
+</section>
+
+<div class="solid">
+<section class="ride" id="ride" data-stop="BikeNav" data-turn="right">
+  <div class="words">
+    <h2>BikeNav</h2>
+    <p>A navigation display for my motorcycle. It's an ESP32 with a two-inch colour screen, running firmware I wrote in C++.</p>
+    <p>A companion iPhone app, written in Swift, plans the route and sends each turn over Bluetooth. It reroutes when I go off course.</p>
+    <p>This is the device's own interface, redrawn for the web.</p>
+  </div>
+  <div class="device">
+    <div class="bezel"><canvas id="screen" role="img" aria-label="The handlebar display showing a map, an arrow for the next turn and the distance"></canvas></div>
+    <div class="keys"><button type="button" id="view" data-press>Change view</button><button type="button" id="day" data-press aria-pressed="false">Day mode</button></div>
+  </div>
+</section>
+
+<section class="code" id="code" data-stop="Experience" data-turn="left">
+  <h2>Experience</h2>
+  <ol class="graph">
+    <li class="main open study"><i class="lanes"></i><time>2026 to now</time><div><h3>KLA</h3><p class="role">Senior Software Engineer 2</p><p>I work on .NET tooling, and on developer tools for AI coding agents.</p></div></li>
+    <li class="study on"><i class="lanes"></i><time>2024 to 2026</time><div><h3>M.Tech in Data Science</h3><p class="role">SRM Institute of Science and Technology</p><p>My research was on converting old WinForms apps to WinUI 3 with a mix of fixed rules and AI agents. 87.1% of the converted code compiled.</p></div></li>
+    <li class="main fork-study"><i class="lanes"></i><time>2023 to 2026</time><div><h3>Zoho</h3><p class="role">Member Technical Staff, after a year as an intern</p><p>I built the Windows apps for Zoho Books, Invoice and Billing, used by more than 15,000 people, and wrote code analyzers for the team.</p></div></li>
+    <li class="sec on"><i class="lanes"></i><time>2022</time><div><h3>Second place, InCTF Nationals</h3><p class="role">Beginner category, with Team 1nf1n1ty</p></div></li>
+    <li class="sec"><i class="lanes"></i><time>2020 to 2022</time><div><h3>Team 1nf1n1ty</h3><p class="role">Core team of SASTRA's security club</p><p>Forensics, cryptography and reverse engineering.</p></div></li>
+    <li class="main fork-sec first"><i class="lanes"></i><time>2019</time><div><h3>B.Tech in Computer Science</h3><p class="role">SASTRA University</p></div></li>
+  </ol>
+</section>
+
+<section class="build" id="build" data-stop="Projects" data-turn="right">
+  <h2>Projects</h2>
+  <div class="editor">
+    <div class="tree" id="tree" role="tablist" aria-label="Projects" aria-orientation="vertical"></div>
+    <div class="file" id="file" role="tabpanel" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="break" id="break" data-stop="Security" data-turn="left">
+  <div class="words">
+    <h2>Security</h2>
+    <p>In college I played capture the flag competitions with Team 1nf1n1ty, mostly forensics and cryptography. Some of my <a href="https://github.com/floatingbrij/ctf-writeups">write-ups</a> are on GitHub.</p>
+    <p>This shell has a small one to solve. It takes two steps, and the notes explain how.</p>
+  </div>
+  <div class="shell" id="shell">
+    <div class="out" id="out" role="log" aria-label="Shell output" tabindex="0"></div>
+    <form id="prompt"><label for="cmd">brij@chennai:~$</label><input id="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type here, or press a command below"></form>
+    <div class="tries" id="tries"></div>
+  </div>
+</section>
+</div>
+
+<section class="hello" id="hello" data-stop="Contact" data-turn="arrive">
+  <div class="intro">
+    <h2>Contact</h2>
+    <p>Email is the best way to reach me.</p>
+    <div class="row"><a class="throttle" id="mail" href="mailto:brijesharun@gmail.com" data-press><span>Email me</span></a><button class="plain" id="copy" type="button">Copy my address</button></div>
+    <p class="links"><a href="https://github.com/floatingbrij">GitHub</a><a href="https://www.linkedin.com/in/floatingbrij">LinkedIn</a></p>
+  </div>
+</section>
+</main>
+
+<div class="game" id="game" role="application" tabindex="-1" aria-label="Riding game. Press left or right to follow the arrow." hidden>
+  <p class="score" aria-live="off"></p><button class="quit" type="button">Quit</button>
+  <p class="how">Follow the arrow on the display. Press left or right before the turn. If it points straight, do nothing.</p>
+  <button class="way left" type="button" aria-label="Turn left" data-press><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 6L10 16l10 10"/></svg></button>
+  <button class="way right" type="button" aria-label="Turn right" data-press><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 6l10 10-10 10"/></svg></button>
+  <div class="over" role="alertdialog" aria-label="Ride over" hidden><p class="result"></p><div class="row"><button class="throttle again" type="button" data-press><span>Ride again</span></button><button class="plain back" type="button">Back to the page</button></div></div>
+</div>
+</body>
+</html>

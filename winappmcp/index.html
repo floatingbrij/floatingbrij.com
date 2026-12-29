@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WinApp MCP — Playwright for Windows Desktop Apps</title>
+    <meta name="description" content="The most comprehensive MCP server for Windows desktop automation. 55 tools, smart caching, fuzzy search. Works with VS Code Copilot, Claude, Cursor, Windsurf.">
+    <meta name="author" content="Brijesharun Gurumurthy">
+    <meta property="og:title" content="WinApp MCP — Playwright for Windows Desktop Apps">
+    <meta property="og:description" content="Give AI agents eyes and hands on any Windows desktop application. 55 UI automation tools via the Model Context Protocol.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://floatingbrij.com/winappmcp">
+    <meta name="view-transition" content="same-origin">
+    <meta property="og:image" content="https://raw.githubusercontent.com/floatingbrij/desktop-pilot-mcp/main/assets/icon.png">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/floatingbrij/desktop-pilot-mcp/main/assets/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+/* ─── Base ─── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --bg: #1c1a17;
+    --bg-raised: #282421;
+    --text: #e8e4df;
+    --text-secondary: #8a8078;
+    --accent: #d47b34;
+    --accent-hover: #e8923f;
+    --border: #332f2b;
+    --green: #5a9a4a;
+    --red: #6b5550;
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-body: 'Figtree', system-ui, sans-serif;
+    --font-mono: 'Azeret Mono', ui-monospace, monospace;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 48px;
+    --space-2xl: 64px;
+    --max-w: 1100px;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@supports (color: oklch(0 0 0)) {
+    :root {
+        --bg: oklch(0.12 0.006 55);
+        --bg-raised: oklch(0.16 0.006 55);
+        --text: oklch(0.91 0.006 70);
+        --text-secondary: oklch(0.55 0.012 55);
+        --accent: oklch(0.68 0.17 52);
+        --accent-hover: oklch(0.75 0.19 52);
+        --border: oklch(0.23 0.006 55);
+        --green: oklch(0.6 0.12 140);
+        --red: oklch(0.45 0.04 30);
+    }
+}
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; scroll-padding-top: 80px; scroll-snap-type: y proximity; }
+body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.6; }
+::selection { background: var(--accent); color: var(--bg); }
+a { color: inherit; text-decoration: none; }
+strong { font-weight: 600; color: var(--text); }
+
+/* ─── Scroll Progress ─── */
+.scroll-progress {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: var(--accent); width: 0%; z-index: 200;
+}
+
+/* ─── Header ─── */
+.header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--space-lg) clamp(24px, 5vw, 48px);
+    transition: background 0.4s var(--ease-out-quart),
+                box-shadow 0.4s var(--ease-out-quart),
+                padding 0.4s var(--ease-out-quart),
+                transform 0.35s var(--ease-out-quint);
+}
+.header.scrolled {
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    padding-top: var(--space-md); padding-bottom: var(--space-md);
+    box-shadow: 0 1px 0 var(--border);
+}
+.nav-back {
+    font-family: var(--font-mono); font-size: 0.78rem;
+    color: var(--text-secondary); transition: color 0.2s ease;
+}
+.nav-back:hover { color: var(--text); }
+.nav-back::before { content: '\2190 '; }
+.product-mark {
+    font-family: var(--font-display); font-size: 1rem; font-weight: 800;
+    display: flex; align-items: center; gap: 8px;
+}
+.product-mark img { width: 24px; height: 24px; border-radius: 4px; }
+.nav { display: flex; gap: var(--space-lg); align-items: center; }
+.nav a {
+    font-size: 0.84rem; font-weight: 500; color: var(--text-secondary);
+    transition: color 0.2s ease; position: relative;
+}
+.nav a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 100%; height: 1px; background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s var(--ease-out-expo);
+}
+.nav a:hover { color: var(--text); }
+.nav a:hover::after { transform: scaleX(1); }
+.nav-cta {
+    color: var(--accent) !important; font-weight: 600 !important;
+}
+
+/* ─── Hero ─── */
+.hero {
+    min-height: 90vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    padding: 100px clamp(24px, 5vw, 48px) 50px;
+    scroll-snap-align: start;
+}
+.hero-badge {
+    font-family: var(--font-mono); font-size: 0.72rem;
+    color: var(--text-secondary); letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: var(--space-lg);
+}
+.hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 800; line-height: 1; letter-spacing: -0.04em;
+    margin-bottom: var(--space-md); max-width: 800px;
+}
+.hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--text-secondary); max-width: 580px;
+    margin: 0 auto var(--space-md); line-height: 1.5;
+}
+.hero-compat {
+    font-family: var(--font-mono); font-size: 0.75rem;
+    color: var(--text-secondary); margin-bottom: var(--space-xl);
+    letter-spacing: 0.02em;
+}
+.hero-cta { display: flex; gap: var(--space-md); flex-wrap: wrap; justify-content: center; }
+
+/* ─── Buttons ─── */
+.btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 28px; font-family: var(--font-body);
+    font-size: 0.9rem; font-weight: 600; border-radius: 4px;
+    cursor: pointer; transition: all 0.25s var(--ease-out-expo); border: none;
+    position: relative; overflow: hidden;
+}
+.btn::after {
+    content: ''; position: absolute; inset: 0;
+    background: currentColor; opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.btn:active::after { opacity: 0.1; }
+.btn-primary {
+    background: var(--accent); color: var(--bg);
+}
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+.btn-ghost {
+    background: transparent; color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--text-secondary); transform: translateY(-1px); }
+.btn-ghost:active { transform: translateY(0); }
+
+/* ─── Stats ─── */
+.stats {
+    display: flex; gap: var(--space-xl); flex-wrap: wrap;
+    justify-content: center; margin-top: var(--space-xl);
+}
+.stat-num {
+    font-family: var(--font-display); font-size: 2rem;
+    font-weight: 800; color: var(--text);
+}
+.stat-label {
+    font-family: var(--font-mono); font-size: 0.7rem;
+    color: var(--text-secondary); text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* ─── Sections ─── */
+.section {
+    padding: var(--space-2xl) clamp(24px, 5vw, 48px);
+    max-width: var(--max-w); margin: 0 auto;
+    scroll-snap-align: start;
+}
+.section-label {
+    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+    color: var(--accent); text-transform: uppercase;
+    letter-spacing: 0.12em; margin-bottom: var(--space-lg);
+}
+.section-title {
+    font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800; margin-bottom: var(--space-md); letter-spacing: -0.02em;
+}
+.section-desc {
+    color: var(--text-secondary); max-width: 55ch;
+    margin-bottom: var(--space-xl); line-height: 1.6;
+}
+.divider {
+    border: none; height: 1px;
+    background: var(--border); margin: 0 clamp(24px, 5vw, 48px);
+    max-width: calc(var(--max-w) - 96px); margin-left: auto; margin-right: auto;
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.8s var(--ease-out-expo);
+}
+.divider.visible { transform: scaleX(1); }
+
+/* ─── Architecture ─── */
+.arch-flow {
+    display: flex; align-items: center; justify-content: center;
+    gap: var(--space-md); flex-wrap: wrap;
+    padding: var(--space-xl) var(--space-lg);
+    border: 1px solid var(--border); border-radius: 4px;
+    margin-bottom: var(--space-xl);
+}
+.arch-flow > * {
+    opacity: 0; transform: translateX(-12px);
+    transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
+}
+.arch-flow.visible > * { opacity: 1; transform: none; }
+.arch-flow.visible > :nth-child(1) { transition-delay: 0.05s; }
+.arch-flow.visible > :nth-child(2) { transition-delay: 0.2s; }
+.arch-flow.visible > :nth-child(3) { transition-delay: 0.35s; }
+.arch-flow.visible > :nth-child(4) { transition-delay: 0.5s; }
+.arch-flow.visible > :nth-child(5) { transition-delay: 0.65s; }
+.arch-node {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 6px; padding: var(--space-md) var(--space-lg);
+    font-family: var(--font-mono); font-size: 0.8rem;
+    color: var(--text-secondary); min-width: 100px; text-align: center;
+}
+.arch-node-hl {
+    color: var(--accent); border: 1px solid var(--accent);
+    border-radius: 4px; background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+.arch-label {
+    font-family: var(--font-mono); font-size: 0.68rem;
+    color: var(--text-secondary); letter-spacing: 0.08em;
+}
+.arch-arrow {
+    color: var(--text-secondary); display: flex; flex-direction: column;
+    align-items: center; gap: 2px;
+}
+.arch-arrow svg { opacity: 0.4; transition: opacity 0.3s ease; }
+.arch-flow.visible .arch-arrow svg { opacity: 0.6; }
+
+/* ─── Features ─── */
+.features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 4px;
+}
+.feature {
+    padding: var(--space-lg); background: var(--bg);
+    transition: background 0.3s ease, transform 0.3s var(--ease-out-expo);
+}
+.feature:hover {
+    background: var(--bg-raised);
+}
+.feature h3 {
+    font-family: var(--font-display); font-size: 0.95rem;
+    font-weight: 700; margin-bottom: 6px;
+    transition: color 0.2s ease;
+}
+.feature:hover h3 { color: var(--accent); }
+.feature p {
+    font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55;
+}
+
+/* ─── Tools ─── */
+.tools-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-lg);
+}
+.tool-category { border-top: 1px solid var(--border); padding-top: var(--space-lg); }
+.tool-cat-header {
+    display: flex; align-items: center; gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+.tool-cat-title {
+    font-family: var(--font-display); font-size: 0.9rem; font-weight: 700;
+}
+.tool-cat-count {
+    font-family: var(--font-mono); font-size: 0.68rem;
+    color: var(--accent); margin-left: auto;
+}
+.tool-list { list-style: none; }
+.tool-list li {
+    padding: 5px 0; font-size: 0.8rem; color: var(--text-secondary);
+    display: flex; align-items: baseline; gap: var(--space-sm);
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+    transition: padding-left 0.2s var(--ease-out-expo), color 0.2s ease;
+}
+.tool-list li:hover {
+    padding-left: 6px; color: var(--text);
+}
+.tool-list li:last-child { border-bottom: none; }
+.tool-name {
+    font-family: var(--font-mono); font-size: 0.74rem;
+    color: var(--accent); font-weight: 500; white-space: nowrap;
+}
+
+/* ─── Install ─── */
+.install-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-lg);
+}
+.install-card { border-top: 1px solid var(--border); padding-top: var(--space-lg); }
+.install-header {
+    display: flex; align-items: center; gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+.install-name {
+    font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+}
+.install-tag {
+    font-family: var(--font-mono); font-size: 0.68rem;
+    color: var(--accent); margin-left: auto;
+}
+.install-desc {
+    font-size: 0.84rem; color: var(--text-secondary); margin-bottom: var(--space-md);
+}
+pre {
+    background: var(--bg-raised); border: 1px solid var(--border);
+    border-radius: 4px; padding: var(--space-md) var(--space-lg);
+    overflow-x: auto; font-family: var(--font-mono); font-size: 0.76rem;
+    color: var(--accent); line-height: 1.6; position: relative;
+}
+pre code { background: none; padding: 0; }
+code {
+    font-family: var(--font-mono); font-size: 0.82rem;
+    background: var(--bg-raised); padding: 2px 6px; border-radius: 2px;
+}
+.copy-btn {
+    position: absolute; top: 8px; right: 8px;
+    background: transparent; border: 1px solid var(--border);
+    border-radius: 2px; padding: 3px 10px;
+    font-family: var(--font-mono); font-size: 0.68rem;
+    color: var(--text-secondary); cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.15s var(--ease-out-expo);
+}
+.copy-btn:hover { color: var(--text); border-color: var(--text-secondary); }
+.copy-btn:active { transform: scale(0.92); }
+.copy-btn.copied { color: var(--accent); border-color: var(--accent); }
+
+/* ─── Comparison ─── */
+.comparison-wrap {
+    overflow-x: auto; border: 1px solid var(--border); border-radius: 4px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 640px; }
+thead { background: var(--bg-raised); }
+th {
+    padding: 12px var(--space-md); text-align: left; font-weight: 600;
+    font-family: var(--font-display); border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+th:first-child { padding-left: var(--space-lg); }
+td {
+    padding: 10px var(--space-md); border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+    color: var(--text-secondary);
+}
+td:first-child { padding-left: var(--space-lg); color: var(--text-secondary); font-size: 0.8rem; }
+tr:last-child td { border-bottom: none; }
+tbody tr { transition: background 0.15s ease; }
+tbody tr:hover { background: color-mix(in srgb, var(--accent) 3%, transparent); }
+.check { color: var(--green); font-weight: 600; }
+.cross { color: var(--red); opacity: 0.6; }
+.highlight-col { background: color-mix(in srgb, var(--accent) 5%, transparent); color: var(--accent) !important; font-weight: 500; }
+
+/* ─── CTA ─── */
+.cta-section {
+    text-align: center; padding: var(--space-2xl) clamp(24px, 5vw, 48px);
+    max-width: var(--max-w); margin: 0 auto;
+}
+.cta-section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 800; margin-bottom: var(--space-md); letter-spacing: -0.03em;
+}
+.cta-section p {
+    color: var(--text-secondary); max-width: 440px;
+    margin: 0 auto var(--space-xl); font-size: 1rem;
+}
+.cta-links {
+    display: flex; gap: var(--space-lg); justify-content: center;
+    flex-wrap: wrap; margin-top: var(--space-lg);
+}
+.cta-link {
+    font-family: var(--font-mono); font-size: 0.78rem;
+    color: var(--text-secondary);
+    transition: color 0.2s ease, transform 0.2s var(--ease-out-expo);
+    display: inline-block;
+}
+.cta-link:hover { color: var(--accent); transform: translateY(-2px); }
+
+/* ─── Footer ─── */
+.footer {
+    padding: var(--space-xl) clamp(24px, 5vw, 48px);
+    border-top: 1px solid var(--border); text-align: center;
+}
+.footer p { font-size: 0.76rem; color: var(--text-secondary); font-family: var(--font-mono); }
+.footer a { color: var(--accent); transition: color 0.2s ease; }
+.footer a:hover { color: var(--accent-hover); }
+
+/* ─── Reveal ─── */
+.reveal {
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.6s var(--ease-out-expo),
+                transform 0.6s var(--ease-out-expo);
+    transition-delay: calc(var(--stagger, 0) * 80ms);
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+.hero h1, .hero-sub, .hero-badge, .hero-compat, .hero-cta, .stats {
+    opacity: 0; transform: translateY(24px);
+    animation: fade-in 0.8s var(--ease-out-expo) forwards;
+}
+.hero-badge { animation-delay: 0.05s; }
+.hero h1 { animation-delay: 0.15s; }
+.hero-sub { animation-delay: 0.35s; }
+.hero-compat { animation-delay: 0.5s; }
+.hero-cta { animation-delay: 0.65s; }
+.stats { animation-delay: 0.8s; }
+
+@keyframes fade-in {
+    to { opacity: 1; transform: none; }
+}
+
+/* ─── Stat counter animation ─── */
+.stat-num { display: inline-block; min-width: 2ch; }
+
+/* ─── View Transitions ─── */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 0.25s var(--ease-out-expo) vt-out; }
+::view-transition-new(root) { animation: 0.35s var(--ease-out-expo) vt-in; }
+@keyframes vt-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ─── Konami Easter Egg ─── */
+.konami-active {
+    --accent: oklch(0.72 0.2 145) !important;
+    --accent-hover: oklch(0.78 0.22 145) !important;
+}
+.konami-toast {
+    position: fixed; bottom: 32px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    padding: 12px 24px; background: var(--bg-raised);
+    border: 1px solid var(--accent); border-radius: 4px;
+    font-family: var(--font-mono); font-size: 0.78rem;
+    color: var(--accent); z-index: 300; opacity: 0;
+    transition: transform 0.5s var(--ease-out-expo), opacity 0.3s ease;
+    pointer-events: none; white-space: nowrap;
+}
+.konami-toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .reveal, .hero h1, .hero-sub, .hero-badge, .hero-compat, .hero-cta, .stats,
+    .arch-flow > * {
+        opacity: 1; transform: none;
+    }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+    .nav { display: none; }
+    .hero { padding: 100px 20px 40px; min-height: auto; }
+    .hero h1 { font-size: 2.2rem; }
+    .features-grid { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: 1fr; }
+    .install-grid { grid-template-columns: 1fr; }
+    .stats { gap: var(--space-lg); }
+    .stat-num { font-size: 1.6rem; }
+    .section { padding: var(--space-xl) 20px; }
+    .arch-flow { flex-direction: column; }
+    table { font-size: 0.74rem; }
+    th, td { padding: 8px 10px; }
+    pre { font-size: 0.72rem; word-break: break-all; }
+}
+
+@media (max-width: 480px) {
+    .hero-cta { flex-direction: column; align-items: center; }
+    .btn { width: 100%; justify-content: center; }
+    .hero h1 { font-size: 1.8rem; }
+    .cta-section h2 { font-size: 1.5rem; }
+}
+    </style>
+</head>
+<body>
+
+<div class="scroll-progress"></div>
+
+<!-- Header -->
+<header class="header" id="header">
+    <a href="/" class="nav-back">floatingbrij.com</a>
+    <span class="product-mark">
+        <img src="https://raw.githubusercontent.com/floatingbrij/desktop-pilot-mcp/main/assets/icon.png" alt="" width="24" height="24">
+        WinApp MCP
+    </span>
+    <nav class="nav">
+        <a href="#features">Features</a>
+        <a href="#tools">Tools</a>
+        <a href="#install">Install</a>
+        <a href="#compare">Compare</a>
+        <a href="https://github.com/floatingbrij/desktop-pilot-mcp" target="_blank" class="nav-cta">GitHub</a>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-badge">Windows · MCP · Open Source</div>
+    <h1>Playwright for Windows Desktop Apps</h1>
+    <p class="hero-sub">Give AI agents eyes and hands on <strong>any</strong> native Windows application. Click, type, drag, screenshot, read UI trees — all through the Model Context Protocol.</p>
+    <p class="hero-compat">Works with VS Code Copilot · Claude · Cursor · Windsurf · Cline</p>
+    <div class="hero-cta">
+        <a href="#install" class="btn btn-primary">Install Now</a>
+        <a href="https://github.com/floatingbrij/desktop-pilot-mcp" target="_blank" class="btn btn-ghost">View Source</a>
+    </div>
+    <div class="stats">
+        <div><div class="stat-num">55</div><div class="stat-label">MCP Tools</div></div>
+        <div><div class="stat-num">10</div><div class="stat-label">Categories</div></div>
+        <div><div class="stat-num">MIT</div><div class="stat-label">License</div></div>
+        <div><div class="stat-num">5+</div><div class="stat-label">AI Clients</div></div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Architecture -->
+<section class="section" id="arch">
+    <p class="section-label reveal">How It Works</p>
+    <p class="section-desc reveal">A .NET 10 MCP server that uses <strong>FlaUI</strong> (UI Automation) to interact with any Windows app. Connects to AI assistants via the standard Model Context Protocol.</p>
+    <div class="arch-flow" id="archFlow">
+        <div class="arch-node">
+            <strong>AI Assistant</strong>
+            <span class="arch-label">Copilot / Claude</span>
+        </div>
+        <div class="arch-arrow">
+            <span class="arch-label">MCP</span>
+            <svg width="32" height="8" viewBox="0 0 32 8"><line x1="0" y1="4" x2="27" y2="4" stroke="currentColor" stroke-width="1.5"/><polygon points="27,1 32,4 27,7" fill="currentColor"/></svg>
+        </div>
+        <div class="arch-node arch-node-hl">
+            <strong>WinApp MCP</strong>
+            <span class="arch-label">.NET 10 / FlaUI</span>
+        </div>
+        <div class="arch-arrow">
+            <span class="arch-label">UIA3</span>
+            <svg width="32" height="8" viewBox="0 0 32 8"><line x1="0" y1="4" x2="27" y2="4" stroke="currentColor" stroke-width="1.5"/><polygon points="27,1 32,4 27,7" fill="currentColor"/></svg>
+        </div>
+        <div class="arch-node">
+            <strong>Windows App</strong>
+            <span class="arch-label">Any framework</span>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Features -->
+<section class="section" id="features">
+    <p class="section-label reveal">Capabilities</p>
+    <h2 class="section-title reveal">Why WinApp MCP</h2>
+    <p class="section-desc reveal">Built to cover every edge case in Windows desktop automation — from minimized windows to locked sessions.</p>
+    <div class="features-grid reveal">
+        <div class="feature"><h3>55 Tools</h3><p>Complete coverage — click, type, drag, form fill, screenshots, visual diff, grid access, event monitoring.</p></div>
+        <div class="feature"><h3>Fuzzy Search</h3><p>Levenshtein-distance matching finds elements even with typos and partial names. No brittle selectors.</p></div>
+        <div class="feature"><h3>2-Tier Cache</h3><p>Descendant cache (2s TTL) + window cache (30s TTL) with automatic invalidation for fast repeat lookups.</p></div>
+        <div class="feature"><h3>Works Minimized</h3><p>WM_PRINT-based rendering captures screenshots even when the app is minimized or behind other windows.</p></div>
+        <div class="feature"><h3>Visual Testing</h3><p>Annotated screenshots with bounding boxes, pixel-diff comparison, and token-aware resizing for LLMs.</p></div>
+        <div class="feature"><h3>All Frameworks</h3><p>WinUI3, WPF, WinForms, Win32, Electron, UWP — if it runs on Windows, WinApp MCP can automate it.</p></div>
+        <div class="feature"><h3>Locked Sessions</h3><p>UIA pattern fallback keeps working even when the desktop is locked. Reports available operations.</p></div>
+        <div class="feature"><h3>Event Monitoring</h3><p>Subscribe to focus, structure, and property change events. Watch UI state changes in real-time.</p></div>
+        <div class="feature"><h3>Multi-Client</h3><p>One server, many clients. Works with VS Code Copilot, Claude Desktop, Cursor, Windsurf, and Cline.</p></div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- All 55 Tools -->
+<section class="section" id="tools">
+    <p class="section-label reveal">Reference</p>
+    <h2 class="section-title reveal">All 55 Tools</h2>
+    <p class="section-desc reveal">Organized into 10+ categories, covering the full spectrum of Windows UI automation.</p>
+    <div class="tools-grid">
+        <div class="tool-category reveal">
+            <div class="tool-cat-header">
+                <span class="tool-cat-title">App Lifecycle</span>
+                <span class="tool-cat-count">5</span>
+            </div>
+            <ul class="tool-list">
+                <li><span class="tool-name">launch_app</span> Launch by path</li>
+                <li><span class="tool-name">attach_to_app</span> Attach by name</li>
+                <li><span class="tool-name">attach_to_pid</span> Attach by PID</li>
+                <li><span class="tool-name">close_app</span> Close tracked app</li>
+                <li><span class="tool-name">list_apps</span> List tracked apps</li>
+            </ul>
+        </div>
+        <div class="tool-category reveal">
+            <div class="tool-cat-header">
+                <span class="tool-cat-title">Discovery</span>
+                <span class="tool-cat-count">7</span>
+            </div>
+            <ul class="tool-list">
+                <li><span class="tool-name">list_windows</span> App windows</li>
+                <li><span class="tool-name">list_desktop_windows</span> All windows</li>
+                <li><span class="tool-name">get_snapshot</span> UI tree</li>
+                <li><span class="tool-name">get_focused_element</span> Focused element</li>
+                <li><span class="tool-name">find_elements</span> Filter search</li>
+                <li><span class="tool-name">find_all_elements</span> All matches</li>
+                <li><span class="tool-name">find_elements_fuzzy</span> Fuzzy match</li>
+            </ul>
+        </div>
+        <div class="tool-category reveal">
+            <div class="tool-cat-header">
+                <span class="tool-cat-title">Read &amp; Inspect</span>
+                <span class="tool-cat-count">5</span>
+            </div>
+            <ul class="tool-list">
+                <li><span class="tool-name">read_element</span> Properties</li>
+                <li><span class="tool-name">read_element_by_index</span> By index</li>
+                <li><span class="tool-name">get_element_bounds</span> Bounds rect</li>
+                <li><span class="tool-name">element_exists</span> Bool check</li>
+                <li><span class="tool-name">get_all_values</span> All values</li>
+            </ul>
+        </div>
+        <div class="tool-category reveal">
+            <div class="tool-cat-header">
+                <span class="tool-cat-title">Click &amp; Interact</span>
+                <span class="tool-cat-count">8</span>
+            </div>
+            <ul class="tool-list">
+                <li><span class="tool-name">click_element</span> Click by id/name</li>
+                <li><span class="tool-name">double_click_element</span> Double-click</li>
+                <li><span class="tool-name">right_click_element</span> Right-click</li>
+                <li><span class="tool-name">click_at_coordinates</span> Screen coords</li>
+                <li><span class="tool-name">invoke_element</span> UIA invoke</li>
+                <li><span class="tool-name">select_option</span> Dropdown select</li>
+                <li><span class="tool-name">expand_collapse_element</span> Tree toggle</li>
+                <li><span class="tool-name">drag_element</span> Drag &amp; drop</li>
+            </ul>
+        </div>
+        <div class="tool-category reveal">
+            <div class="tool-cat-header">
+                <span class="tool-cat-title">Input</span>
+                <span class="tool-cat-count">4</span>
+            </div>
+            <ul class="tool-list">
+                <li><span class="tool-name">type_text</span> Type into field</li>
+                <li><span class="tool-name">press_key</span> Single key</li>
+                <li><span class="tool-name">press_key_combo</span> Key combo</li>
+                <li><span class="tool-name">fill_form</span> Batch fill</li>
+            </ul>
+        </div>
+        <div class="tool-category reveal">
+            <div class="tool-cat-header">
+                <span class="tool-cat-title">Wait &amp; Sync</span>
+                <span class="tool-cat-count">4</span>
+            </div>
+            <ul class="tool-list">
+                <li><span class="tool-name">wait_for_element</span> Appear wait</li>
+                <li><span class="tool-name">wait_for_condition</span> Property wait</li>
+                <li><span class="tool-name">wait_for_input_idle</span> Input idle</li>
+                <li><span class="tool-name">release_all</span> Release keys</li>
+            </ul>
+        </div>
+        <div class="tool-category reveal">
+            <div class="tool-cat-header">
+                <span class="tool-cat-title">Screenshots &amp; Visual</span>
+                <span class="tool-cat-count">5</span>
+            </div>
+            <ul class="tool-list">
+                <li><span class="tool-name">take_screenshot</span> Capture PNG</li>
+                <li><span class="tool-name">take_screenshot_optimized</span> LLM-sized</li>
+                <li><span class="tool-name">annotate_screenshot</span> Bounding boxes</li>
+                <li><span class="tool-name">screenshot_diff</span> Pixel diff</li>
+                <li><span class="tool-name">get_tree_hash</span> Change detect</li>
+            </ul>
+        </div>
+        <div class="tool-category reveal">
+            <div class="tool-cat-header">
+                <span class="tool-cat-title">HWND Multi-Window</span>
+                <span class="tool-cat-count">3</span>
+            </div>
+            <ul class="tool-list">
+                <li><span class="tool-name">click_element_hwnd</span> Click by handle</li>
+                <li><span class="tool-name">set_value_hwnd</span> Set by handle</li>
+                <li><span class="tool-name">get_snapshot_hwnd</span> Snapshot handle</li>
+            </ul>
+        </div>
+        <div class="tool-category reveal">
+            <div class="tool-cat-header">
+                <span class="tool-cat-title">Advanced Patterns</span>
+                <span class="tool-cat-count">6</span>
+            </div>
+            <ul class="tool-list">
+                <li><span class="tool-name">get_grid_item</span> DataGrid cell</li>
+                <li><span class="tool-name">find_item_by_property</span> Container find</li>
+                <li><span class="tool-name">scroll_into_view</span> Scroll visible</li>
+                <li><span class="tool-name">realize_virtualized_item</span> Load virtual</li>
+                <li><span class="tool-name">scroll_element</span> Scroll within</li>
+                <li><span class="tool-name">invalidate_cache</span> Clear cache</li>
+            </ul>
+        </div>
+        <div class="tool-category reveal">
+            <div class="tool-cat-header">
+                <span class="tool-cat-title">Event Monitoring</span>
+                <span class="tool-cat-count">3</span>
+            </div>
+            <ul class="tool-list">
+                <li><span class="tool-name">start_event_monitor</span> Start watch</li>
+                <li><span class="tool-name">stop_event_monitor</span> Stop watch</li>
+                <li><span class="tool-name">get_event_log</span> Read events</li>
+            </ul>
+        </div>
+        <div class="tool-category reveal">
+            <div class="tool-cat-header">
+                <span class="tool-cat-title">Session Management</span>
+                <span class="tool-cat-count">5</span>
+            </div>
+            <ul class="tool-list">
+                <li><span class="tool-name">restore_window</span> Restore minimized</li>
+                <li><span class="tool-name">check_session_status</span> Session check</li>
+                <li><span class="tool-name">get_clipboard</span> Read clipboard</li>
+                <li><span class="tool-name">hover_element</span> Mouse hover</li>
+                <li><span class="tool-name">set_element_value</span> Set value</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Install -->
+<section class="section" id="install">
+    <p class="section-label reveal">Get Started</p>
+    <h2 class="section-title reveal">Install Anywhere</h2>
+    <p class="section-desc reveal">One MCP server, multiple install methods. Pick your AI client.</p>
+    <div class="install-grid">
+        <div class="install-card reveal">
+            <div class="install-header">
+                <span class="install-name">VS Code + Copilot</span>
+                <span class="install-tag">Recommended</span>
+            </div>
+            <p class="install-desc">Install from the VS Code Marketplace. Copilot auto-discovers the MCP server.</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code>ext install BrijesharunG.winapp-mcp</code></pre>
+        </div>
+        <div class="install-card reveal">
+            <div class="install-header">
+                <span class="install-name">npm / npx</span>
+                <span class="install-tag">Universal</span>
+            </div>
+            <p class="install-desc">Run the server directly via npx — works with any MCP client.</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code>npx winapp-mcp</code></pre>
+        </div>
+        <div class="install-card reveal">
+            <div class="install-header">
+                <span class="install-name">Claude Desktop</span>
+            </div>
+            <p class="install-desc">Add to your Claude config file:</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code>{
+  "mcpServers": {
+    "winapp": {
+      "command": "npx",
+      "args": ["-y", "winapp-mcp"]
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="install-card reveal">
+            <div class="install-header">
+                <span class="install-name">Cursor</span>
+            </div>
+            <p class="install-desc">Add to <code>.cursor/mcp.json</code>:</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code>{
+  "mcpServers": {
+    "winapp": {
+      "command": "npx",
+      "args": ["-y", "winapp-mcp"]
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="install-card reveal">
+            <div class="install-header">
+                <span class="install-name">Windsurf</span>
+            </div>
+            <p class="install-desc">Add to <code>~/.codeium/windsurf/mcp_config.json</code>:</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code>{
+  "mcpServers": {
+    "winapp": {
+      "command": "npx",
+      "args": ["-y", "winapp-mcp"]
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="install-card reveal">
+            <div class="install-header">
+                <span class="install-name">VSIX (Offline)</span>
+            </div>
+            <p class="install-desc">Download the .vsix file from GitHub Releases:</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code>code --install-extension winapp-mcp-2.0.0.vsix</code></pre>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Comparison -->
+<section class="section" id="compare">
+    <p class="section-label reveal">Benchmarks</p>
+    <h2 class="section-title reveal">How It Compares</h2>
+    <p class="section-desc reveal">Side-by-side with other Windows desktop MCP servers.</p>
+    <div class="comparison-wrap reveal">
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th class="highlight-col">WinApp MCP</th>
+                    <th>Windows-MCP</th>
+                    <th>uiautomation-mcp</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Tools</td><td class="highlight-col"><strong>55</strong></td><td>~15</td><td>39</td></tr>
+                <tr><td>UIA Library</td><td class="highlight-col">FlaUI</td><td>FlaUI</td><td>Raw COM</td></tr>
+                <tr><td>Caching</td><td class="highlight-col"><span class="check">&#10003;</span> 2-tier</td><td><span class="cross">&#10007;</span></td><td><span class="cross">&#10007;</span></td></tr>
+                <tr><td>Fuzzy Search</td><td class="highlight-col"><span class="check">&#10003;</span></td><td><span class="cross">&#10007;</span></td><td><span class="cross">&#10007;</span></td></tr>
+                <tr><td>HWND Targeting</td><td class="highlight-col"><span class="check">&#10003;</span> Full</td><td><span class="cross">&#10007;</span></td><td>Partial</td></tr>
+                <tr><td>Event Monitoring</td><td class="highlight-col"><span class="check">&#10003;</span> 3 types</td><td><span class="cross">&#10007;</span></td><td>Focus only</td></tr>
+                <tr><td>Grid Pattern</td><td class="highlight-col"><span class="check">&#10003;</span></td><td><span class="cross">&#10007;</span></td><td><span class="check">&#10003;</span></td></tr>
+                <tr><td>Virtualization</td><td class="highlight-col"><span class="check">&#10003;</span></td><td><span class="cross">&#10007;</span></td><td><span class="cross">&#10007;</span></td></tr>
+                <tr><td>Screenshot Diff</td><td class="highlight-col"><span class="check">&#10003;</span></td><td><span class="cross">&#10007;</span></td><td><span class="cross">&#10007;</span></td></tr>
+                <tr><td>Batch Form Fill</td><td class="highlight-col"><span class="check">&#10003;</span></td><td><span class="cross">&#10007;</span></td><td><span class="cross">&#10007;</span></td></tr>
+                <tr><td>Token-aware Screenshots</td><td class="highlight-col"><span class="check">&#10003;</span></td><td><span class="cross">&#10007;</span></td><td><span class="cross">&#10007;</span></td></tr>
+                <tr><td>Drag &amp; Drop</td><td class="highlight-col"><span class="check">&#10003;</span></td><td><span class="cross">&#10007;</span></td><td><span class="cross">&#10007;</span></td></tr>
+                <tr><td>Minimized App Support</td><td class="highlight-col"><span class="check">&#10003;</span></td><td><span class="cross">&#10007;</span></td><td><span class="cross">&#10007;</span></td></tr>
+                <tr><td>Locked Session</td><td class="highlight-col"><span class="check">&#10003;</span></td><td><span class="cross">&#10007;</span></td><td><span class="cross">&#10007;</span></td></tr>
+                <tr><td>VS Code Extension</td><td class="highlight-col"><span class="check">&#10003;</span></td><td><span class="cross">&#10007;</span></td><td><span class="cross">&#10007;</span></td></tr>
+                <tr><td>npm Package</td><td class="highlight-col"><span class="check">&#10003;</span></td><td><span class="cross">&#10007;</span></td><td><span class="cross">&#10007;</span></td></tr>
+                <tr><td>Multi-Client</td><td class="highlight-col"><span class="check">&#10003;</span> 5+</td><td>VS Code only</td><td><span class="cross">&#10007;</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-section">
+    <h2 class="reveal">Ready to automate Windows apps with AI?</h2>
+    <p class="reveal">Open source, MIT licensed, built for the MCP ecosystem.</p>
+    <div class="hero-cta reveal">
+        <a href="https://github.com/floatingbrij/desktop-pilot-mcp" target="_blank" class="btn btn-primary">Star on GitHub</a>
+        <a href="https://marketplace.visualstudio.com/items?itemName=BrijesharunG.winapp-mcp" target="_blank" class="btn btn-ghost">VS Code Marketplace</a>
+        <a href="https://www.npmjs.com/package/winapp-mcp" target="_blank" class="btn btn-ghost">npm Package</a>
+    </div>
+    <div class="cta-links reveal">
+        <a href="https://github.com/floatingbrij/desktop-pilot-mcp/releases" target="_blank" class="cta-link">Releases</a>
+        <a href="https://github.com/floatingbrij/desktop-pilot-mcp/blob/main/CONTRIBUTING.md" target="_blank" class="cta-link">Contributing</a>
+        <a href="https://github.com/floatingbrij/desktop-pilot-mcp/issues" target="_blank" class="cta-link">Issues</a>
+        <a href="https://github.com/floatingbrij/desktop-pilot-mcp/blob/main/LICENSE" target="_blank" class="cta-link">MIT License</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>Built by <a href="/">Brijesharun G</a> · <a href="https://github.com/floatingbrij" target="_blank">@floatingbrij</a></p>
+</footer>
+
+<script>
+(function () {
+    'use strict';
+
+    // ─── Scroll progress bar ───
+    var progress = document.querySelector('.scroll-progress');
+    function updateProgress() {
+        var scrollTop = window.scrollY;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (progress && docHeight > 0) {
+            progress.style.width = (scrollTop / docHeight * 100) + '%';
+        }
+    }
+
+    // ─── Header scroll with auto-hide ───
+    var header = document.getElementById('header');
+    var lastY = 0;
+    function updateHeader() {
+        if (!header) return;
+        var y = window.scrollY;
+        header.classList.toggle('scrolled', y > 50);
+        if (y > 300 && y - lastY > 8) {
+            header.style.transform = 'translateY(-100%)';
+        } else if (lastY - y > 4 || y < 100) {
+            header.style.transform = 'translateY(0)';
+        }
+        lastY = y;
+    }
+
+    var scrollTicking = false;
+    window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+            requestAnimationFrame(function () {
+                updateProgress();
+                updateHeader();
+                scrollTicking = false;
+            });
+            scrollTicking = true;
+        }
+    }, { passive: true });
+    updateProgress();
+
+    // ─── Stagger assignment for grids ───
+    document.querySelectorAll('.tools-grid, .install-grid, .features-grid').forEach(function (parent) {
+        var children = parent.querySelectorAll('.reveal, .tool-category, .install-card, .feature');
+        children.forEach(function (child, i) {
+            child.style.setProperty('--stagger', i);
+        });
+    });
+
+    // ─── Scroll reveal (elements + dividers + arch-flow) ───
+    var reveals = document.querySelectorAll('.reveal, .divider, .arch-flow');
+    if (reveals.length && 'IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(function (el) { observer.observe(el); });
+    } else {
+        reveals.forEach(function (el) { el.classList.add('visible'); });
+    }
+
+    // ─── Stat counter animation ───
+    var statsObserved = false;
+    var statsSection = document.querySelector('.stats');
+    if (statsSection && 'IntersectionObserver' in window) {
+        var statObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting && !statsObserved) {
+                    statsObserved = true;
+                    animateCounters();
+                    statObserver.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        statObserver.observe(statsSection);
+    }
+
+    function animateCounters() {
+        var statNums = document.querySelectorAll('.stat-num');
+        statNums.forEach(function (el) {
+            var text = el.textContent.trim();
+            var hasPlus = text.indexOf('+') > -1;
+            var num = parseInt(text, 10);
+            if (isNaN(num)) return; // Skip non-numeric like "MIT"
+            var duration = 1200;
+            var start = performance.now();
+            var end = num;
+            el.textContent = '0' + (hasPlus ? '+' : '');
+            function step(now) {
+                var elapsed = now - start;
+                var progress = Math.min(elapsed / duration, 1);
+                // ease-out-quart
+                var eased = 1 - Math.pow(1 - progress, 4);
+                var current = Math.round(eased * end);
+                el.textContent = current + (hasPlus ? '+' : '');
+                if (progress < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        });
+    }
+
+    // ─── Smooth anchor scroll ───
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+            var target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // ─── View Transitions for internal navigation ───
+    if (document.startViewTransition) {
+        document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+            if (a.getAttribute('href').indexOf('#') === 0) return;
+            a.addEventListener('click', function (e) {
+                var href = this.href;
+                if (href === window.location.href) return;
+                e.preventDefault();
+                document.startViewTransition(function () {
+                    window.location.href = href;
+                });
+            });
+        });
+    }
+
+    // ─── Konami code easter egg ───
+    var konamiSeq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+    var ki = 0;
+    var konamiDone = false;
+    document.addEventListener('keydown', function (e) {
+        if (konamiDone) return;
+        if (e.key === konamiSeq[ki]) {
+            ki++;
+            if (ki === konamiSeq.length) {
+                konamiDone = true;
+                document.documentElement.classList.add('konami-active');
+                var t = document.createElement('div');
+                t.className = 'konami-toast';
+                t.textContent = '\uD83C\uDFAE konami activated \u2014 green mode unlocked';
+                document.body.appendChild(t);
+                requestAnimationFrame(function () {
+                    requestAnimationFrame(function () { t.classList.add('show'); });
+                });
+                setTimeout(function () {
+                    t.classList.remove('show');
+                    setTimeout(function () { t.remove(); }, 500);
+                }, 4000);
+            }
+        } else {
+            ki = 0;
+            if (e.key === konamiSeq[0]) ki = 1;
+        }
+    });
+})();
+
+function copyCode(btn) {
+    var code = btn.parentElement.querySelector('code').textContent;
+    navigator.clipboard.writeText(code).then(function () {
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(function () {
+            btn.textContent = 'Copy';
+            btn.classList.remove('copied');
+        }, 1500);
+    });
+}
+</script>
+</body>
+</html>
